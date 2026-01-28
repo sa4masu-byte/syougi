@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>将棋定跡練習アプリ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>将棋定跡練習</h1>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="opening-selector">
+                    <h2>定跡選択</h2>
+                    <select id="openingSelect">
+                        <option value="">定跡を選択...</option>
+                        <option value="kakugawari">角換わり</option>
+                        <option value="yagura">矢倉</option>
+                        <option value="gokigen">ゴキゲン中飛車</option>
+                        <option value="shikenbisha">四間飛車</option>
+                    </select>
+                    <button id="startBtn" disabled>練習開始</button>
+                </div>
+
+                <div class="info-panel">
+                    <h3>進行状況</h3>
+                    <div id="moveInfo">
+                        <p>手数: <span id="moveCount">0</span></p>
+                        <p>正解率: <span id="accuracy">-</span></p>
+                    </div>
+                </div>
+
+                <div class="feedback">
+                    <h3>フィードバック</h3>
+                    <div id="feedbackArea"></div>
+                </div>
+
+                <div class="controls">
+                    <button id="resetBtn">リセット</button>
+                    <button id="hintBtn">ヒント</button>
+                </div>
+            </aside>
+
+            <main class="game-area">
+                <div class="captured-pieces" id="capturedBlack"></div>
+                <canvas id="shogiBoard" width="540" height="540"></canvas>
+                <div class="captured-pieces" id="capturedWhite"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="pieces.js"></script>
+    <script src="board.js"></script>
+    <script src="openings.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
